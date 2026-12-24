@@ -1,6 +1,6 @@
 # YOUCHEN.DEV — Personal Portfolio & Tech Blog
 
-[![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/Youchen/actions)
+[![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/app-portfolio/actions)
 [![React](https://img.shields.io/badge/React-18-00F0FF?style=for-the-badge&logo=react&logoColor=090d16)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-A855F7?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev)
 [![Open Code Review](https://img.shields.io/badge/Open--Code--Review-Alibaba-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/alibaba/open-code-review)
@@ -44,13 +44,13 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/Youchenjiang/Youchen.git
-cd Youchen
+git clone https://github.com/Youchenjiang/app-portfolio.git
+cd app-portfolio
 
 # Install dependencies (automatically installs Git pre-commit hook)
 npm install
 
-# Start local dev server (http://localhost:5173/Youchen/)
+# Start local dev server (http://localhost:5173/app-portfolio/)
 npm run dev
 ```
 
@@ -91,7 +91,7 @@ Youchen/
 │   ├── components/              # Modular UI components (Navbar, HeroTerminal, etc.)
 │   ├── data/                    # Articles & Projects data sources (posts.js, projects.js)
 │   └── styles/                  # High-performance design system (index.css)
-├── vite.config.js               # Vite config with base path '/Youchen/'
+├── vite.config.js               # Vite config with base path '/app-portfolio/'
 └── README.md
 ```
 

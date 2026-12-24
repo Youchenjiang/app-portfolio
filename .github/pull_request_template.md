@@ -19,4 +19,4 @@ Keep the entire description in English.
 ## Verification
 <!-- Mandatory local build verification before PR submission. -->
 - [ ] Executed `npm run build` locally with 0 errors
-- [ ] Tested preview locally on `http://localhost:5173/Youchen/`
+- [ ] Tested preview locally on `http://localhost:5173/app-portfolio/`

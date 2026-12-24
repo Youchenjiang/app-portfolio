@@ -1,21 +1,21 @@
 # Deployment & Branching Specification — GitHub Pages CI/CD
 
-This document details the build, base path, automated GitHub Actions deployment workflow, local pre-commit CI hooks, and branch protection rules for `https://youchenjiang.github.io/Youchen/`.
+This document details the build, base path, automated GitHub Actions deployment workflow, local pre-commit CI hooks, and branch protection rules for `https://youchenjiang.github.io/app-portfolio/`.
 
 ---
 
 ## 1. Base Path Configuration
 
-In `vite.config.js`, the base path must remain set to `/Youchen/`:
+In `vite.config.js`, the base path must remain set to `/app-portfolio/`:
 
 ```javascript
 export default defineConfig({
   plugins: [react()],
-  base: '/Youchen/',
+  base: '/app-portfolio/',
 })
 ```
 
-This guarantees that all compiled static assets (`/Youchen/assets/index-xxx.js`, CSS, images) resolve properly under the GitHub Pages subpath URL.
+This guarantees that all compiled static assets (`/app-portfolio/assets/index-xxx.js`, CSS, images) resolve properly under the GitHub Pages subpath URL.
 
 ---
 
