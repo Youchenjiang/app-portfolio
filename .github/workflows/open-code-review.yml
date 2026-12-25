@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run Open Code Review
-        uses: alibaba/open-code-review@main
+        uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
           llm_auth_token: ${{ secrets.OCR_LLM_TOKEN }}
@@ -30,3 +30,4 @@ jobs:
           llm_use_anthropic: 'false'
           language: 'Traditional Chinese'
           incremental: 'true'
+          ocr_version: '1.15.1' # 'latest' is put into the download URL as is and returns 404
