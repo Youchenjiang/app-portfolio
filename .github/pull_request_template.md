@@ -11,7 +11,7 @@ Keep the entire description in English.
 * Area
   * Describe technical change.
 
-## Open Code Review & Security Audit
+## Security & Performance Audit
 <!-- Note any security, performance, or architectural considerations reviewed. -->
 - [ ] Security Audit (No secrets, no unsanitized inputs)
 - [ ] Performance Audit (No scroll lag, no heavy visual repaints)
