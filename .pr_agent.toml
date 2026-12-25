@@ -2,7 +2,7 @@
 # PR Agent actions trigger on all PR lifecycle events
 pr_actions = ["opened", "reopened", "ready_for_review", "synchronize"]
 model = "gpt-4o"
-fallback_models = ["gpt-4o-mini"]
+fallback_models = [] # the configured endpoint does not serve OpenAI models
 
 [pr_reviewer]
 # Enable Open Code Review, Security Auditing, and Performance Checks
