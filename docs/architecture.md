@@ -13,19 +13,10 @@ The application is built as an ultra-fast, static Single Page Application (SPA) 
 ## 2. Component Hierarchy & Responsibilities
 
 ```
-App.jsx (Root State & Layout Container)
-├── Navbar.jsx (Sticky Header, Tab Navigation, Search Trigger, Brand Logo)
-├── HeroTerminal.jsx (Interactive Terminal Profile Header with $ whoami)
-├── View Container (State-driven View Switch)
-│   ├── Blog View (activeTab === 'blog')
-│   │   ├── TagFilter.jsx (Category & Tag Filter Pills)
-│   │   └── ArticleCard.jsx (Post Cards Grid)
-│   ├── Article Reader View (selectedPostId !== null)
-│   │   └── ArticleReader.jsx (Markdown parser & Full Article Viewer)
-│   └── Projects View (activeTab === 'projects')
-│       └── ProjectsSection.jsx (Categorized Project Portfolio Grid)
-├── SearchModal.jsx (Global Search Command-Palette Overlay, Ctrl+K)
-└── Footer.jsx (Copyright, Contact Info, External Links)
+App.jsx (Header, footer, and hash routing between the two views)
+├── Home.jsx (Night scene, security projects, software, articles, other projects)
+│   └── NightScene.jsx (Generated SVG: the lab at night, and the same pines at daybreak)
+└── ArticleReader.jsx (Markdown article at #/posts/<id>)
 ```
 
 ---
@@ -33,11 +24,10 @@ App.jsx (Root State & Layout Container)
 ## 3. Data Sources
 
 - **`src/data/posts.js`**: Contains structured article metadata and Markdown content strings.
-- **`src/data/projects.js`**: Contains project portfolio entries, key highlights, tech stacks, and GitHub repository links.
+- **`src/data/projects.js`**: `SECURITY` projects (public repositories only), `FEATURED` software shown with a screenshot from `src/assets/`, and `MORE` projects shown as a list.
 
 ---
 
 ## 4. UI Performance & CSS Design System
 
-- **Design System (`src/styles/index.css`)**: Implements standard CSS custom variables for colors, fonts (`Fira Code` & `Inter`), and layout grids.
-- **Rendering Performance**: Uses `transform: translateZ(0)` to trigger GPU compositing layers, completely avoiding heavy `backdrop-filter: blur(...)` repaints during window scrolling.
+- **Design System (`src/styles/index.css`)**: One night palette. `Noto Serif TC` for headings, `Noto Sans TC` for text, `JetBrains Mono` for code in articles. `--lamp` marks hover and focus. `--ground` must match `GROUND` in `NightScene.jsx`, because the drawn hills run into the page.

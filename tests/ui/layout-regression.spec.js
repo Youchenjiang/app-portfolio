@@ -1,127 +1,76 @@
 import { expect, test } from '@playwright/test';
 
-const articleTitle = 'PicoCTF & Web Security 實戰解題思路與攻擊防禦筆記';
+const articleTitle = 'PicoCTF 與 Web Security 解題筆記';
 
 async function expectNoHorizontalOverflow(page) {
-  const dimensions = await page.evaluate(() => ({
+  const { viewportWidth, documentWidth } = await page.evaluate(() => ({
     viewportWidth: window.innerWidth,
     documentWidth: document.documentElement.scrollWidth,
   }));
-
-  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
+  expect(documentWidth).toBeLessThanOrEqual(viewportWidth);
 }
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: /Youchen Jiang/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: '再修一個 bug 就睡' })).toBeVisible();
 });
 
-test('keeps navigation usable and content inside the viewport', async ({ page }) => {
-  await expect(page.getByRole('button', { name: 'Search articles' })).toBeVisible();
-  await expect(page.locator('.navbar-github-link')).toBeVisible();
+test('shows every project tile inside the viewport', async ({ page }) => {
+  await expect(page.locator('.security-item')).toHaveCount(4);
+  await expect(page.locator('.tile')).toHaveCount(4);
   await expectNoHorizontalOverflow(page);
 
-  const header = await page.locator('.navbar-header').boundingBox();
-  expect(header).not.toBeNull();
-  if ((await page.viewportSize()).width > 640) {
-    expect(header.height).toBeLessThanOrEqual(71);
-  }
-  if ((await page.viewportSize()).width === 1140) {
-    const tagline = await page.locator('.navbar-brand-tagline').boundingBox();
-    expect(tagline).not.toBeNull();
-    expect(tagline.height).toBeLessThanOrEqual(34);
-  }
-
-  const fullHero = await page.locator('.hero-terminal').boundingBox();
-  await page.getByRole('button', { name: /Projects/i }).click();
-  await expect(page.locator('.projects-card')).toHaveCount(4);
-  await expect(page.locator('.hero-terminal')).toHaveClass(/compact/);
-  const compactHero = await page.locator('.hero-terminal').boundingBox();
-  expect(compactHero.height).toBeLessThan(fullHero.height);
-  if ((await page.viewportSize()).width > 640) {
-    const cardLayout = await page.locator('.projects-card').evaluateAll((cards) =>
-      cards.map((card) => {
-        const cardRect = card.getBoundingClientRect();
-        const footerRect = card.querySelector('.projects-footer').getBoundingClientRect();
-        const summaryRect = card.querySelector('.projects-summary').getBoundingClientRect();
-        return {
-          footerBottomGap: Math.round(cardRect.bottom - footerRect.bottom),
-          summaryHeight: Math.round(summaryRect.height),
-        };
-      }),
-    );
-    const footerGaps = cardLayout.map(({ footerBottomGap }) => footerBottomGap);
-    expect(Math.max(...footerGaps) - Math.min(...footerGaps)).toBeLessThanOrEqual(1);
-    expect(cardLayout.every(({ summaryHeight }) => summaryHeight <= 72)).toBe(true);
-  }
-  await expectNoHorizontalOverflow(page);
-
-  await page.getByRole('button', { name: /Blog/i }).click();
-  await expect(page.locator('.article-card')).toHaveCount(2);
-  await expect(page.getByRole('button', { name: 'ALL', exact: true })).toHaveCount(1);
-});
-
-test('opens search and preserves readable article geometry', async ({ page }, testInfo) => {
-  await page.getByRole('button', { name: 'Search articles' }).click();
-  await expect(page.locator('.search-modal-overlay')).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-  await page.keyboard.press('Escape');
-
-  await page.getByRole('button', { name: `閱讀文章：${articleTitle}` }).click();
-  await expect(page.locator('.article-reader-title')).toBeVisible();
-  await expectNoHorizontalOverflow(page);
-
-  const reader = await page.locator('.article-reader-content').boundingBox();
-  expect(reader).not.toBeNull();
-  expect(reader.x).toBeGreaterThanOrEqual(0);
-  expect(reader.x + reader.width).toBeLessThanOrEqual(testInfo.project.use.viewport.width);
-
-  if (testInfo.project.name === 'desktop-chromium') {
-    const rightGap = testInfo.project.use.viewport.width - reader.x - reader.width;
-    expect(Math.abs(reader.x - rightGap)).toBeLessThanOrEqual(2);
+  const tiles = await page.locator('.tile').evaluateAll((elements) => elements.map((tile) => {
+    const box = tile.getBoundingClientRect();
+    return { left: box.left, right: box.right, inside: tile.scrollWidth <= tile.clientWidth };
+  }));
+  const { width } = page.viewportSize();
+  for (const tile of tiles) {
+    expect(tile.left).toBeGreaterThanOrEqual(0);
+    expect(tile.right).toBeLessThanOrEqual(width);
+    expect(tile.inside).toBe(true);
   }
 });
 
-test('navigates search results with keyboard controls', async ({ page }) => {
-  await page.getByRole('button', { name: 'Search articles' }).click();
-  const searchInput = page.locator('.search-modal-input');
-  const titles = await page.locator('.search-modal-result-title').allTextContents();
-
-  await searchInput.press('ArrowDown');
-  await expect(page.locator('.search-modal-result-item.active .search-modal-result-title')).toHaveText(titles[1]);
-  await searchInput.press('Enter');
-  await expect(page.locator('.article-reader-title')).toHaveText(titles[1]);
+test('loads every project picture', async ({ page }) => {
+  await page.waitForLoadState('load');
+  const widths = await page.locator('.tile img').evaluateAll((images) => images.map((image) => image.naturalWidth));
+  expect(widths).toHaveLength(4);
+  expect(Math.min(...widths)).toBeGreaterThan(0);
 });
 
-test('opens article cards with keyboard controls', async ({ page }) => {
-  const articleButton = page.getByRole('button', { name: `閱讀文章：${articleTitle}` });
-  await articleButton.focus();
-  await expect(articleButton).toBeFocused();
+test('opens an article from the keyboard and returns to the list', async ({ page }) => {
+  const link = page.getByRole('link', { name: articleTitle });
+  await link.focus();
+  await expect(link).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.article-reader-title')).toHaveText(articleTitle);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(articleTitle);
+  await expectNoHorizontalOverflow(page);
+
+  await page.getByRole('link', { name: '所有文章' }).click();
+  await expect(page.locator('#posts')).toBeInViewport();
 });
 
-test('respects reduced motion preferences', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('centres the article in the viewport', async ({ page }) => {
+  await page.getByRole('link', { name: articleTitle }).click();
+  const article = await page.locator('.article').boundingBox();
+  const rightGap = page.viewportSize().width - article.x - article.width;
+  expect(Math.abs(article.x - rightGap)).toBeLessThanOrEqual(2);
+});
+
+test('opens an article directly from its own address', async ({ page }) => {
+  await page.goto('./#/posts/line-ai-assistant-langchain');
   await page.reload();
-  const transitionDuration = await page.locator('.article-card').first().evaluate(
-    (card) => Number.parseFloat(getComputedStyle(card).transitionDuration),
-  );
-  expect(transitionDuration).toBeLessThanOrEqual(0.00001);
-  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('用 LangChain 做一個 LINE AI 助手');
 });
 
-test('traps focus inside search modal when active', async ({ page }) => {
-  await page.getByRole('button', { name: 'Search articles' }).click();
-  const searchInput = page.locator('.search-modal-input');
-  await expect(searchInput).toBeFocused();
-  await page.keyboard.press('Tab');
-  const activeElementTag = await page.evaluate(() => document.activeElement.tagName.toLowerCase());
-  expect(['input', 'button', 'a']).toContain(activeElementTag);
+test('section links work from an article', async ({ page }) => {
+  await page.getByRole('link', { name: articleTitle }).click();
+  await page.getByRole('link', { name: '資安', exact: true }).click();
+  await expect(page.locator('#security')).toBeInViewport();
 });
 
 test('renders all user-facing copy without replacement characters', async ({ page }) => {
   await expect(page.locator('body')).not.toContainText('\uFFFD');
-  await expect(page.locator('.hero-terminal-name')).toContainText('蔣侑宸');
-  await expect(page.locator('.footer-copyright')).toContainText('蔣侑宸');
+  await expect(page.locator('.site-footer')).toContainText('Youchen Jiang');
 });

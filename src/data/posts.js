@@ -17,7 +17,7 @@
 export const POSTS = Object.freeze([
   {
     id: "picoctf-web-exploitation-notes",
-    title: "PicoCTF & Web Security 實戰解題思路與攻擊防禦筆記",
+    title: "PicoCTF 與 Web Security 解題筆記",
     subtitle: "紀錄從 PicoCTF 入門到 Web 漏洞利用（SQLi, XSS, SSRF, JWT Security）的重點剖析與實戰經驗",
     date: "2026-07-20",
     readTime: "6 分鐘閱讀",
@@ -26,9 +26,7 @@ export const POSTS = Object.freeze([
     featured: true,
     author: "Youchen Jiang",
     summary: "整理 PicoCTF 與常規 Web 漏洞利用技術的邏輯思維與防禦防範。涵蓋 Burp Suite 抓包分析、JWT Token 偽造、SQL 注入繞過與伺服器端請求偽造 (SSRF)。",
-    content: `# PicoCTF & Web Security 實戰解題筆記
-
-> 在資安學習歷程中，CTF (Capture The Flag) 競賽是鍛鍊實務能力與原理理解的絕佳途徑。本文整理常見 Web 漏洞分析思路與工具技巧。
+    content: `> 在資安學習歷程中，CTF (Capture The Flag) 競賽是鍛鍊實務能力與原理理解的絕佳途徑。本文整理常見 Web 漏洞分析思路與工具技巧。
 
 ---
 
@@ -64,7 +62,7 @@ hashcat -m 16500 jwt_hash.txt -a 0 rockyou.txt --force
   },
   {
     id: "line-ai-assistant-langchain",
-    title: "實作高效能 Line AI Assistant：結合 LangChain 與 LLM API 打造智慧個人秘書",
+    title: "用 LangChain 做一個 LINE AI 助手",
     subtitle: "透過 Python FastApi + LangChain + Line Messaging API，構建可自我記憶與整合外部 Search 工具的 AI 機器人",
     date: "2026-07-05",
     readTime: "5 分鐘閱讀",
@@ -73,9 +71,7 @@ hashcat -m 16500 jwt_hash.txt -a 0 rockyou.txt --force
     featured: true,
     author: "Youchen Jiang",
     summary: "介紹如何從零搭建一個部署於雲端的 Line AI Assistant，透過對話記憶 (Conversation Memory) 與動態 Tool Calling 提升回應品質。",
-    content: `# 實作高效能 Line AI Assistant：結合 LangChain 與 LLM API
-
-> 將 LLM 結合至常用的通訊軟體 (Line)，能大幅提升日常資訊整理與作業效率。
+    content: `> 將 LLM 結合至常用的通訊軟體 (Line)，能大幅提升日常資訊整理與作業效率。
 
 ---
 
