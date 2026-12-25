@@ -12,12 +12,8 @@
 
 ## 🌟 Key Features
 
-- **Cyberpunk & AI Dark Theme**: Customized HSL dark slate palette (`#090d16`), cyber green accents, hardware-accelerated animations, and sleek typography (`Fira Code` + `Inter`).
-- **Interactive Terminal Hero Banner**: Terminal-style profile header featuring `$ whoami` credentials, research focus, and one-click contact copying (`g1014308@gmail.com`).
-- **Tab Navigation System**: Seamless toggle between **[Blog Articles]** and **[Projects Portfolio]**.
-- **Interactive Projects Showcase**: Categorized portfolio cards with key highlights, technology tags, and direct GitHub repository links.
-- **Markdown Article Reader**: Built-in Markdown parser with syntax code highlighting, estimated reading time, and shareable links.
-- **Global Search Modal**: Instant keyword search popup triggered by clicking or pressing `Ctrl + K`.
+- **Project Tiles**: Each featured project has its own tile with a real screenshot and direct links.
+- **Articles**: Markdown articles, each with its own shareable address (`#/posts/<id>`).
 - **Alibaba Open Code Review**: Integrated [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) GitHub Action for automated AI Code Review and security auditing on PRs.
 - **Automated Pre-Commit CI Interception**: Active `.git/hooks/pre-commit` hook automatically running `npm run build` locally before any `git commit` is accepted.
 - **GitHub Actions Auto Deployment**: Integrated CI/CD workflow (`.github/workflows/deploy.yml`) deploying to GitHub Pages upon pushing to `main`.
@@ -27,7 +23,7 @@
 ## 🛠️ Tech Stack
 
 - **Core**: React 18, Vite 5, JavaScript (ESNext)
-- **Styling**: Modern Vanilla CSS, CSS Variables, Glassmorphism & GPU Acceleration (`transform: translateZ(0)`)
+- **Styling**: Plain CSS
 - **Icons**: Lucide React
 - **Markdown Parser**: Marked
 - **Code Review & CI/CD**: Alibaba Open Code Review, Qodo PR Agent, GitHub Actions, Automated Git Pre-commit Hooks
@@ -88,7 +84,7 @@ Youchen/
 │   ├── pre-commit.sh            # Local pre-commit CI bash hook script
 │   └── install-hooks.js         # Auto-installer script for Git hooks
 ├── src/
-│   ├── components/              # Modular UI components (Navbar, HeroTerminal, etc.)
+│   ├── components/              # Modular UI components (Home, NightScene, ArticleReader)
 │   ├── data/                    # Articles & Projects data sources (posts.js, projects.js)
 │   └── styles/                  # High-performance design system (index.css)
 ├── vite.config.js               # Vite config with base path '/app-portfolio/'
