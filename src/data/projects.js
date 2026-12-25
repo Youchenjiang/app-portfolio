@@ -1,79 +1,65 @@
-/**
- * @typedef {Object} Project
- * @property {string} id - Unique identifier
- * @property {string} title - Project display name
- * @property {string} subtitle - Project subtitle/tagline
- * @property {string} category - Tech category classification
- * @property {string[]} tags - Associated tech stack tags
- * @property {boolean} [featured] - Whether highlighted as featured
- * @property {string} github - Repository link
- * @property {string} [demo] - Live preview link
- * @property {string} summary - Short project overview
- * @property {string[]} highlights - Key architectural features
- */
+import stockScreener from '../assets/stock-screener.jpg';
+import clickra from '../assets/clickra.png';
+import tapstrum from '../assets/tapstrum.png';
+import storyisle from '../assets/storyisle.jpg';
 
-/** @type {ReadonlyArray<Project>} */
-export const PROJECTS = Object.freeze([
+/** Security projects. Public repositories only: competition records and unpublished research stay private. */
+export const SECURITY = Object.freeze([
   {
-    id: "line-ai-assistant",
-    title: "Line AI Assistant 智慧個人秘書",
-    subtitle: "基於 FastAPI + LangChain + Line Messaging API 的企業級 AI 助手",
-    category: "AI Application",
-    tags: ["Python", "FastAPI", "LangChain", "Line Bot", "Redis"],
-    featured: true,
-    github: "https://github.com/Youchenjiang/Line-AI-Assistant",
-    demo: "https://line-ai-assistant.vercel.app",
-    summary: "非同步處理 Line Webhook 請求，導入 Redis 集中式對話記憶庫與 Tool Calling 機制，支援即時網路搜尋、文件摘要與排程提醒。",
-    highlights: [
-      "非同步架構解決 Line 3 秒連線超時限制",
-      "整合 LangChain Agent 動態決定搜尋與數據分析工具",
-      "提示注入 (Prompt Injection) 防禦防範機制"
-    ]
+    title: 'HITCON 2026 Wargame',
+    summary: '用程式在 PHP 套件裡找漏洞，通過 4 題，附解題紀錄。',
+    url: 'https://github.com/Youchenjiang/wargame-bot',
   },
   {
-    id: "clickra-automation",
-    title: "Clickra 自動化輔助工具",
-    subtitle: "全棧自動化流程控制與視覺化腳本管理系統",
-    category: "Full-Stack & Tools",
-    tags: ["JavaScript", "Full-Stack", "Automation", "GUI"],
-    featured: true,
-    github: "https://github.com/Youchenjiang/Clickra",
-    demo: "https://clickra.vercel.app",
-    summary: "專為複雜操作流程設計的自動化控制系統，提供圖形化腳本配置、事件監聽與高效率排程自動化執行引擎。",
-    highlights: [
-      "模組化腳本事件處理與執行引擎",
-      "提供直覺的視覺化 UI 配置介面",
-      "高可靠度異常捕獲與日誌紀錄系統"
-    ]
+    title: '資安競賽工具箱',
+    summary: '比賽當天用的：讀磁碟映像、看系統紀錄、開分析用的虛擬機。',
+    url: 'https://github.com/Youchenjiang/sec-range-kit',
   },
   {
-    id: "code-security-research",
-    title: "Code Security Research 工具庫",
-    subtitle: "靜態漏洞分析與資安研究自動化腳本集",
-    category: "Cybersecurity",
-    tags: ["Python", "Security", "Static Analysis", "Research"],
-    featured: false,
-    github: "https://github.com/Youchenjiang/code-security-research",
-    summary: "收錄個人於網路安全實驗室開發之靜態分析工具、PDF 知識提煉管道與數據庫檢索輔助腳本。",
-    highlights: [
-      "靜態代碼特徵比對與漏洞定位",
-      "論文與安規文檔自動化提取管道",
-      "資安知識數據庫與圖譜鏈構建"
-    ]
+    title: '程式碼安全論文筆記',
+    summary: '怎麼找漏洞、怎麼自動修，整理成 24 類。',
+    url: 'https://github.com/Youchenjiang/sec-code-research',
   },
   {
-    id: "script-method-list-utilities",
-    title: "Script & Method List 自動化工具集",
-    subtitle: "個人開發之自動化腳本與方法清單管理工具",
-    category: "Full-Stack & Tools",
-    tags: ["Python", "JavaScript", "Automation", "DevTools"],
-    featured: false,
-    github: "https://github.com/Youchenjiang/script-method-list-utilities",
-    summary: "彙整日常開發與研究中使用的自動化 Script 庫與 Method 清單管理模組，提升開發與實驗效率。",
-    highlights: [
-      "自動化數據清洗與分析腳本",
-      "高效能工具方法函式庫",
-      "跨專案模組複用支援"
-    ]
-  }
+    title: '紅隊、藍隊、紫隊教材',
+    summary: '課表、讀書會內容和模擬考。',
+    url: 'https://github.com/Youchenjiang/sec-compendium',
+  },
+]);
+
+/** Software shown with a screenshot, in page order. */
+export const FEATURED = Object.freeze([
+  {
+    title: '台股選股學習站',
+    summary: '從兩千多檔台股裡，挑出符合條件的。',
+    image: stockScreener,
+    url: 'https://youchenjiang.github.io/invest-learning-lab/',
+  },
+  {
+    title: 'Clickra',
+    summary: '在檔案上按右鍵，就能轉檔、合併、壓縮 PDF。',
+    image: clickra,
+    url: 'https://apps.microsoft.com/detail/9NGLBF6P1KLD',
+    code: 'https://github.com/Youchenjiang/Clickra',
+  },
+  {
+    title: 'TapStrum',
+    summary: '錄下鍵盤和滑鼠的動作，自動重播。',
+    image: tapstrum,
+    url: 'https://apps.microsoft.com/detail/9n4whn5np91c',
+    code: 'https://github.com/Youchenjiang/TapStrum',
+  },
+  {
+    title: 'StoryIsle',
+    summary: '和好友互傳照片，年底變成一本小說。',
+    image: storyisle,
+    url: 'https://youchenjiang.github.io/app-storyisle/',
+    code: 'https://github.com/Youchenjiang/app-storyisle',
+  },
+]);
+
+export const MORE = Object.freeze([
+  { title: 'MealLedger', summary: '把餐點照片、發票和花費記在一起', url: 'https://mealledger.g1014308.workers.dev' },
+  { title: '演化觀察者', summary: '看動物自己學習和演化的 3D 模擬', url: 'https://youchenjiang.github.io/app-wildwatch/' },
+  { title: 'Line AI Assistant', summary: '從 LINE 訊息裡整理待辦事項', url: 'https://github.com/Youchenjiang/Line-AI-Assistant' },
 ]);

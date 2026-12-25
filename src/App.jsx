@@ -1,133 +1,54 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import Navbar from './components/Navbar';
-import HeroTerminal from './components/HeroTerminal';
-import TagFilter from './components/TagFilter';
-import ArticleCard from './components/ArticleCard';
+import React, { useEffect, useState } from 'react';
+import Home from './components/Home';
 import ArticleReader from './components/ArticleReader';
-import ProjectsSection from './components/ProjectsSection';
-import SearchModal from './components/SearchModal';
-import Footer from './components/Footer';
 import { POSTS } from './data/posts';
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState('blog'); // 'blog' | 'projects'
-  const [selectedPostId, setSelectedPostId] = useState(null);
-  const [activeTag, setActiveTag] = useState('ALL');
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+const POST_PREFIX = '#/posts/';
 
-  // Global keyboard shortcuts: Ctrl+K to toggle search, Escape to close
-  const handleGlobalKeyDown = useCallback((e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      setIsSearchOpen((prev) => !prev);
-    }
-    if (e.key === 'Escape') {
-      setIsSearchOpen(false);
-    }
-  }, []);
-
+const useHash = () => {
+  const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
-    window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [handleGlobalKeyDown]);
-
-  // Extract all unique tags for blog
-  const allTags = useMemo(() => {
-    return ['ALL', ...Array.from(new Set(POSTS.flatMap(p => [p.category, ...(p.tags || [])])))];
+    const update = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
   }, []);
+  return hash;
+};
 
-  // Filter posts based on active tag with null guard
-  const filteredPosts = useMemo(() => {
-    if (!activeTag || activeTag === 'ALL') return POSTS;
-    return POSTS.filter(p => p.category === activeTag || (Array.isArray(p.tags) && p.tags.includes(activeTag)));
-  }, [activeTag]);
+export default function App() {
+  const hash = useHash();
+  const post = hash.startsWith(POST_PREFIX)
+    ? POSTS.find(({ id }) => id === hash.slice(POST_PREFIX.length))
+    : undefined;
 
-  const currentPost = POSTS.find(p => p.id === selectedPostId);
+  // Section links must also work from an article, where the section is not on the page yet.
+  useEffect(() => {
+    const section = post || !hash ? null : document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+    document.title = post ? `${post.title} | youchen.sec` : 'youchen.sec';
+  }, [hash, post]);
 
   return (
-    <div className="app-container">
-      {/* Grid background effect */}
-      <div className="grid-bg"></div>
-
-      {/* Navigation */}
-      <Navbar
-        activeTab={activeTab}
-        onChangeTab={(tab) => {
-          setActiveTab(tab);
-          setSelectedPostId(null);
-        }}
-        onOpenSearch={() => setIsSearchOpen(true)}
-        onResetView={() => {
-          setActiveTab('blog');
-          setSelectedPostId(null);
-          setActiveTag('ALL');
-        }}
-      />
-
-      {/* Main Content Area */}
-      <main className="main-content">
-        {currentPost ? (
-          <ArticleReader
-            post={currentPost}
-            onBack={() => setSelectedPostId(null)}
-          />
-        ) : (
-          <>
-            {/* Terminal Hero Profile Banner */}
-            <HeroTerminal compact={activeTab === 'projects'} />
-
-            {/* View Switch: Blog Articles vs Projects Showcase */}
-            {activeTab === 'blog' ? (
-              <section className="blog-section-padding">
-                <div className="container">
-                  <div className="blog-header-container">
-                    <h3 className="blog-header-title">
-                      <span className="accent-green-text">[#]</span> LATEST RESEARCH & ARTICLES
-                    </h3>
-                    <span className="blog-header-count">
-                      Total: {filteredPosts.length} post(s)
-                    </span>
-                  </div>
-
-                  {/* Filter Pills */}
-                  <TagFilter
-                    tags={allTags}
-                    activeTag={activeTag}
-                    onSelectTag={setActiveTag}
-                  />
-
-                  {/* Article Grid */}
-                  <div className="blog-posts-grid">
-                    {filteredPosts.map(post => (
-                      <ArticleCard
-                        key={post.id}
-                        post={post}
-                        onSelectPost={(id) => setSelectedPostId(id)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </section>
-            ) : (
-              <ProjectsSection />
-            )}
-          </>
-        )}
-      </main>
-
-      {/* Search Modal */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        posts={POSTS}
-        onSelectPost={(id) => {
-          setActiveTab('blog');
-          setSelectedPostId(id);
-        }}
-      />
-
-      {/* Footer */}
-      <Footer />
-    </div>
+    <>
+      <header className="site-header">
+        <div className="page">
+          <a href="#" className="site-name">youchen.sec</a>
+          <nav aria-label="主選單">
+            <a href="#security">資安</a>
+            <a href="#work">軟體</a>
+            <a href="#posts">文章</a>
+            <a href="https://github.com/Youchenjiang">GitHub</a>
+          </nav>
+        </div>
+      </header>
+      <main>{post ? <ArticleReader post={post} /> : <Home />}</main>
+      <footer className="site-footer">
+        <div className="page">
+          <span>© {new Date().getFullYear()} Youchen Jiang</span>
+          <a href="mailto:g1014308@gmail.com">g1014308@gmail.com</a>
+        </div>
+      </footer>
+    </>
   );
 }
