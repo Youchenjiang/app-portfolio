@@ -1,6 +1,6 @@
 # AGENTS.md - Repository Guidelines for AI Assistants
 
-This document defines mandatory operational, commit, local CI verification, PR Agent, Alibaba Open Code Review, and Branching guidelines for all AI coding assistants working in the `Youchen` repository.
+This document defines mandatory operational, commit, local CI verification, pull request, and branching guidelines for all AI coding assistants working in the `Youchen` repository.
 
 ---
 
@@ -40,14 +40,9 @@ All Git commits MUST strictly adhere to the Conventional Commits format with man
 
 ---
 
-## 3. Alibaba Open Code Review & PR Agent Guidelines
+## 3. Pull Request Guidelines
 
-- **Alibaba Open Code Review Integration**:
-  - Integrated via `.github/workflows/open-code-review.yml`.
-  - Automatically reviews incoming Pull Requests using `open-code-review` Python runner, providing inline code recommendations in Traditional Chinese (`zh-TW`).
-- **Codium/Qodo PR Agent (`.pr_agent.toml`)**:
-  - Used for PR description generation, changelog updates, and automated PR labeling.
-- **PR Description Format**: All Pull Requests must use `.github/pull_request_template.md` (including `Summary`, `Key Changes`, `Open Code Review & Security Audit`, and `Verification` checklist).
+- **PR Description Format**: All Pull Requests must use `.github/pull_request_template.md` (including `Summary`, `Key Changes`, `Security & Performance Audit`, and `Verification` checklist).
 
 ---
 

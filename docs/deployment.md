@@ -46,21 +46,12 @@ Location: `scripts/pre-commit.sh` -> `.git/hooks/pre-commit`
 
 ---
 
-## 4. Alibaba Open Code Review GitHub Action
-
-Location: `.github/workflows/open-code-review.yml`
-
-- Automatically reviews Pull Requests using `open-code-review` Python runner.
-- Comments code recommendations inline in Traditional Chinese (`zh-TW`).
-
----
-
-## 5. GitHub Branch Protection & Naming Policy
+## 4. GitHub Branch Protection & Naming Policy
 
 - **`main` Branch Protection**:
   - Direct pushing to `main` is disabled in GitHub Settings.
   - Require Pull Request before merging.
-  - Require status checks (CI build & Open Code Review) to pass before merging.
+  - Merge only after the UI Regression check (build and Playwright tests) passes.
 - **Branch Naming**:
   - `feat/<name>` for new features.
   - `fix/<name>` for bug fixes.

@@ -3,7 +3,6 @@
 [![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/app-portfolio/actions)
 [![React](https://img.shields.io/badge/React-18-00F0FF?style=for-the-badge&logo=react&logoColor=090d16)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-A855F7?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev)
-[![Open Code Review](https://img.shields.io/badge/Open--Code--Review-Alibaba-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/alibaba/open-code-review)
 [![License](https://img.shields.io/badge/license-MIT-00FF66?style=for-the-badge)](LICENSE)
 
 > Personal Engineering Portfolio and Cybersecurity/AI Research Blog by **Youchen Jiang (蔣侑宸)**. Hosted on GitHub Pages.
@@ -14,7 +13,6 @@
 
 - **Project Tiles**: Each featured project has its own tile with a real screenshot and direct links.
 - **Articles**: Markdown articles, each with its own shareable address (`#/posts/<id>`).
-- **Alibaba Open Code Review**: Integrated [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) GitHub Action for automated AI Code Review and security auditing on PRs.
 - **Automated Pre-Commit CI Interception**: Active `.git/hooks/pre-commit` hook automatically running `npm run build` locally before any `git commit` is accepted.
 - **GitHub Actions Auto Deployment**: Integrated CI/CD workflow (`.github/workflows/deploy.yml`) deploying to GitHub Pages upon pushing to `main`.
 
@@ -26,7 +24,7 @@
 - **Styling**: Plain CSS
 - **Icons**: Lucide React
 - **Markdown Parser**: Marked
-- **Code Review & CI/CD**: Alibaba Open Code Review, Qodo PR Agent, GitHub Actions, Automated Git Pre-commit Hooks
+- **CI/CD**: GitHub Actions, Automated Git Pre-commit Hooks
 
 ---
 
@@ -72,11 +70,10 @@ Youchen/
 ├── .agents/
 │   └── AGENTS.md               # Mandatory repository guidelines & feature-level atomic commit rules
 ├── .github/
-│   ├── pull_request_template.md # PR description & Open Code Review template
+│   ├── pull_request_template.md # PR description template
 │   └── workflows/
 │       ├── deploy.yml           # GitHub Pages automated CI/CD workflow
-│       └── open-code-review.yml # Alibaba Open Code Review GitHub Action workflow
-├── .pr_agent.toml               # Automated PR Agent & Qodo Review config
+│       └── ui-regression.yml    # Build and Playwright UI tests on every PR
 ├── docs/                        # Project Documentation Storage
 │   ├── architecture.md          # UI & System Architecture specification
 │   └── deployment.md            # GitHub Pages deployment & Pre-commit Hook guidelines
