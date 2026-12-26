@@ -332,12 +332,15 @@ h2 {
     background: none;
   }
 
-  .scene-screen { animation: screen 5s infinite steps(1); }
-  .scene-glow { animation: lamp 6s infinite ease-in-out; }
-  .scene-head { animation: doze 9s infinite ease-in-out; }
-  .scene-star { animation: twinkle 4s calc(var(--i) * -1s) infinite ease-in-out; }
-  .scene-mist { animation: drift 26s infinite alternate ease-in-out; }
-  .scene-meteor { animation: meteor 11s 4s infinite linear; }
+  /* Each of these becomes a layer of its own, and the camera enlarges it. That is too much for a phone, which then flickers. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+    .scene-screen { animation: screen 5s infinite steps(1); }
+    .scene-glow { animation: lamp 6s infinite ease-in-out; }
+    .scene-head { animation: doze 9s infinite ease-in-out; }
+    .scene-star { animation: twinkle 4s calc(var(--i) * -1s) infinite ease-in-out; }
+    .scene-mist { animation: drift 26s infinite alternate ease-in-out; }
+    .scene-meteor { animation: meteor 11s 4s infinite linear; }
+  }
 
   /* Opening: the other lights go out one by one. Afterwards the pointer can switch them on. */
   .scene-light {
