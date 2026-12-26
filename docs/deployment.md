@@ -26,13 +26,24 @@ The site used to live at `/app-portfolio/`. `public/app-portfolio/index.html` fo
 Location: `.github/workflows/deploy.yml`
 
 - **Trigger**: Push/Merge events to `main` branch.
-- **Node Version**: Node 20.
+- **Node Version**: Node 24, the same as the UI Regression check.
 - **Build Steps**:
   1. `git checkout`
-  2. `npm ci`
+  2. `npm ci --ignore-scripts`
   3. `npm run build` (Outputs to `./dist`)
   4. Upload artifact `./dist` to GitHub Pages
   5. Deploy to GitHub Pages environment
+
+---
+
+### UI Regression Check
+
+Location: `.github/workflows/ui-regression.yml`
+
+- **Trigger**: Every pull request to `main`.
+- **Steps**: Installs locked dependencies, builds the site, then runs the Playwright tests in three viewports.
+- **Browser**: CI uses the Chrome that GitHub runners already have (`channel: 'chrome'` in `playwright.config.js`), so there is no browser download. Local runs use Playwright's own Chromium.
+- **Parallel tests**: Four at a time in CI, one per runner core.
 
 ---
 
@@ -42,7 +53,7 @@ Location: `scripts/pre-commit.sh` -> `.git/hooks/pre-commit`
 
 ### How It Works:
 - Every time `git commit` is executed (by an engineer or AI assistant), Git automatically triggers `.git/hooks/pre-commit`.
-- The hook runs `npm run build` locally in the background.
+- The hook is installed by `npm install` and runs `npm run build`. It does not change any files.
 - **Pass Case**: If `npm run build` succeeds (Exit Code 0), the commit proceeds.
 - **Fail Case**: If `npm run build` fails (Exit Code 1), Git **automatically aborts** the commit and displays failure diagnostic output.
 

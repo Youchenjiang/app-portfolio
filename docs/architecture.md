@@ -1,12 +1,12 @@
-# System Architecture Specification — YOUCHEN.DEV
+# System Architecture Specification — youchen.sec
 
-This document describes the architectural layout, component responsibility breakdown, and data flow of the `Youchen` Portfolio & Tech Blog application.
+This document describes the architectural layout, component responsibility breakdown, and data flow of the website at `https://youchenjiang.github.io/`.
 
 ---
 
 ## 1. System Overview
 
-The application is built as an ultra-fast, static Single Page Application (SPA) leveraging **React 18** and **Vite 5**. It compiles into static HTML/JS/CSS bundles served directly via **GitHub Pages**.
+The application is built as a static Single Page Application (SPA) with **React 18** and **Vite 5**. It compiles into static HTML/JS/CSS bundles served directly via **GitHub Pages**.
 
 ---
 

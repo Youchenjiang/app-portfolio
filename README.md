@@ -1,20 +1,17 @@
-# YOUCHEN.DEV — Personal Portfolio & Tech Blog
+# youchen.sec
 
-[![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/youchenjiang.github.io/actions)
-[![React](https://img.shields.io/badge/React-18-00F0FF?style=for-the-badge&logo=react&logoColor=090d16)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-5-A855F7?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev)
-[![License](https://img.shields.io/badge/license-MIT-00FF66?style=for-the-badge)](LICENSE)
+[![Deploy](https://github.com/Youchenjiang/youchenjiang.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Youchenjiang/youchenjiang.github.io/actions/workflows/deploy.yml)
 
-> Personal Engineering Portfolio and Cybersecurity/AI Research Blog by **Youchen Jiang (蔣侑宸)**. Hosted on GitHub Pages.
+Personal website of Youchen Jiang (蔣侑宸): security projects, software and articles. Live at **<https://youchenjiang.github.io/>**.
 
 ---
 
 ## 🌟 Key Features
 
-- **Project Tiles**: Each featured project has its own tile with a real screenshot and direct links.
+- **Night Scene**: The home page opens on a lab at night. Scrolling moves the camera through the lit window into the monitor. Visitors who ask for reduced motion get a still page.
+- **Projects**: Security projects as a list, and software with real screenshots and direct links.
 - **Articles**: Markdown articles, each with its own shareable address (`#/posts/<id>`).
-- **Automated Pre-Commit CI Interception**: Active `.git/hooks/pre-commit` hook automatically running `npm run build` locally before any `git commit` is accepted.
-- **GitHub Actions Auto Deployment**: Integrated CI/CD workflow (`.github/workflows/deploy.yml`) deploying to GitHub Pages upon pushing to `main`.
+- **Automatic Deployment**: Merging into `main` publishes the site through GitHub Actions.
 
 ---
 
@@ -24,15 +21,15 @@
 - **Styling**: Plain CSS
 - **Icons**: Lucide React
 - **Markdown Parser**: Marked
-- **CI/CD**: GitHub Actions, Automated Git Pre-commit Hooks
+- **CI/CD**: GitHub Actions, Git pre-commit hook, Playwright UI tests
 
 ---
 
 ## 🚀 Quick Start & Local Preview
 
 ### Prerequisites
-- Node.js (v18+ recommended)
-- npm (v9+)
+- Node.js 24 (the version CI uses)
+- For the UI tests: `npx playwright install chromium`
 
 ### Installation & Development
 
@@ -66,7 +63,7 @@ npm run preview
 ## 📁 Repository Structure & Documentation
 
 ```
-Youchen/
+youchenjiang.github.io/
 ├── .agents/
 │   └── AGENTS.md               # Mandatory repository guidelines & feature-level atomic commit rules
 ├── .github/
@@ -83,9 +80,12 @@ Youchen/
 │   ├── pre-commit.sh            # Local pre-commit CI bash hook script
 │   └── install-hooks.js         # Auto-installer script for Git hooks
 ├── src/
-│   ├── components/              # Modular UI components (Home, NightScene, ArticleReader)
+│   ├── assets/                  # Project screenshots
+│   ├── components/              # Modular UI components (Home, NightScene, motion, ArticleReader)
 │   ├── data/                    # Articles & Projects data sources (posts.js, projects.js)
 │   └── styles/                  # High-performance design system (index.css)
+├── tests/ui/                    # Playwright UI tests
+├── playwright.config.js         # Test viewports and browser
 ├── vite.config.js               # Vite config with base path '/'
 └── README.md
 ```
@@ -94,9 +94,9 @@ Youchen/
 
 ## 📄 Documentation Links
 
-- [Repository Guidelines & Rules (`.agents/AGENTS.md`)](file:///.agents/AGENTS.md)
-- [Architecture Specification (`docs/architecture.md`)](file:///docs/architecture.md)
-- [Deployment & Pre-commit Hook Guidelines (`docs/deployment.md`)](file:///docs/deployment.md)
+- [Repository Guidelines & Rules (`.agents/AGENTS.md`)](.agents/AGENTS.md)
+- [Architecture Specification (`docs/architecture.md`)](docs/architecture.md)
+- [Deployment & Pre-commit Hook Guidelines (`docs/deployment.md`)](docs/deployment.md)
 
 ---
 
