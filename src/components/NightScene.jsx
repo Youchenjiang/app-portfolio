@@ -236,20 +236,11 @@ export function NightScene() {
     let zoom = 0;
     let last = 0;
     let frame = 0;
+    let drawn = '';
 
-    const draw = (now) => {
-      const step = clamp((now - last) / 16.7, 0.2, 3);
-      last = now;
-      const width = svg.clientWidth;
-      const height = svg.clientHeight;
-      const target = still ? 0 : clamp(window.scrollY / (track.offsetHeight - height * 1.2));
-      zoom += (target - zoom) * (1 - 0.8 ** step);
-      if (Math.abs(target - zoom) < 0.0005) zoom = target;
+    const drawScene = (width, height) => {
       svg.setAttribute('viewBox', camera(width, height, zoom).join(' '));
       if (still) return;
-
-      look.x += ((pointer.active ? pointer.x - 0.5 : 0) - look.x) * 0.06 * step;
-      look.y += ((pointer.active ? pointer.y - 0.5 : 0) - look.y) * 0.06 * step;
       // Close to the building the other layers are out of view, so they are not drawn.
       const near = zoom > 0.38;
       layers.forEach((layer) => {
@@ -264,6 +255,23 @@ export function NightScene() {
       code.setAttribute('opacity', clamp((1 - zoom) / 0.12));
       title.style.opacity = clamp(1 - zoom * 4);
       title.style.transform = `translateY(${zoom * -160}px)`;
+    };
+
+    const draw = (now) => {
+      const step = clamp((now - last) / 16.7, 0.2, 3);
+      last = now;
+      const width = svg.clientWidth;
+      const height = svg.clientHeight;
+      const target = still ? 0 : clamp(window.scrollY / (track.offsetHeight - height * 1.2));
+      zoom += (target - zoom) * (1 - 0.8 ** step);
+      if (Math.abs(target - zoom) < 0.0005) zoom = target;
+      look.x += ((pointer.active ? pointer.x - 0.5 : 0) - look.x) * 0.06 * step;
+      look.y += ((pointer.active ? pointer.y - 0.5 : 0) - look.y) * 0.06 * step;
+      // Writing the same values again would still repaint the whole scene, which flickers on phones.
+      const view = [width, height, zoom, look.x.toFixed(3), look.y.toFixed(3)].join();
+      if (view !== drawn) drawScene(width, height);
+      drawn = view;
+      if (still) return;
       drawFireflies(now / 1000, step, width, height, pointer, clamp(1 - zoom * 3));
       frame = requestAnimationFrame(draw);
     };

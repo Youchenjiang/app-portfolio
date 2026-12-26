@@ -83,6 +83,23 @@ test('keeps the page still for visitors who ask for reduced motion', async ({ pa
   expect(track.height).toBeLessThanOrEqual(page.viewportSize().height * 1.2);
 });
 
+test('does not repaint the scene once scrolling has stopped', async ({ page }) => {
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.4));
+  await page.waitForTimeout(1500);
+  const { writes, endless } = await page.evaluate(async () => {
+    const scene = document.querySelector('.night-scene');
+    let count = 0;
+    const observer = new MutationObserver((records) => { count += records.length; });
+    observer.observe(scene, { attributes: true, subtree: true });
+    await new Promise((resolve) => { setTimeout(resolve, 500); });
+    observer.disconnect();
+    const loops = scene.getAnimations({ subtree: true }).filter(({ effect }) => effect.getTiming().iterations === Infinity);
+    return { writes: count, endless: loops.length };
+  });
+  expect(writes).toBe(0);
+  if (page.viewportSize().width <= 700) expect(endless).toBe(0);
+});
+
 test('section links work from an article', async ({ page }) => {
   await page.getByRole('link', { name: articleTitle }).click();
   await page.getByRole('link', { name: '資安', exact: true }).click();
