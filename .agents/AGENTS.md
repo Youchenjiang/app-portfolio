@@ -64,7 +64,7 @@ All Git commits MUST strictly adhere to the Conventional Commits format with man
 
 ## 5. CI/CD & Deployment Rules
 
-- **Base Path Maintenance**: Maintain `base: '/app-portfolio/'` in `vite.config.js` for GitHub Pages hosting (`https://youchenjiang.github.io/app-portfolio/`).
+- **Base Path Maintenance**: Maintain `base: '/'` in `vite.config.js`. The repository name must stay `youchenjiang.github.io` for GitHub Pages to serve it at `https://youchenjiang.github.io/`. Keep `public/app-portfolio/index.html`, which forwards the old address.
 - **Automated Workflow**: Merging PRs into `main` branch triggers `.github/workflows/deploy.yml` for GitHub Pages deployment.
 
 ---

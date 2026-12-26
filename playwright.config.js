@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: process.env.TEST_BASE_URL || 'http://127.0.0.1:4173/app-portfolio/',
+    baseURL: process.env.TEST_BASE_URL || 'http://127.0.0.1:4173/',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
@@ -22,7 +22,7 @@ export default defineConfig({
   })),
   webServer: {
     command: 'npm run preview -- --host 0.0.0.0 --port 4173',
-    url: process.env.TEST_SERVER_URL || 'http://127.0.0.1:4173/app-portfolio/',
+    url: process.env.TEST_SERVER_URL || 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
