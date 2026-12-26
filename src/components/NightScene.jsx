@@ -67,11 +67,15 @@ const darkWindow = (x, y) => `<rect x="${x}" y="${y}" width="80" height="60" fil
   <rect x="${x + 38}" y="${y}" width="4" height="60" fill="#1e4150"/>`;
 
 // The other lights go out in this order while the page opens.
-const litWindowOverlay = (x, y, index) => `<g class="scene-light" style="--off:${(index * 7) % 20}">
+const litWindowOverlay = (x, y, index) => {
+  const curtain = index % 2 ? 24 : 14;
+  const curtains = `<path d="M${x} ${y}h${curtain}v60h-${curtain}zM${x + 80} ${y}h-14v60h14z" fill="#d9964f" opacity=".55"/>`;
+  return `<g class="scene-light" style="--off:${(index * 7) % 20}">
     <rect x="${x}" y="${y}" width="80" height="60" fill="url(#night-lamp)"/>
-    ${index % 3 ? `<path d="M${x} ${y}h${index % 2 ? 24 : 14}v60h-${index % 2 ? 24 : 14}zM${x + 80} ${y}h-14v60h14z" fill="#d9964f" opacity=".55"/>` : ''}
+    ${index % 3 ? curtains : ''}
     <path d="M${x + 38} ${y}h4v60h-4z" fill="#8a6238"/>
   </g>`;
+};
 
 const buildingWindow = (index) => {
   const x = 790 + (index % 5) * 103;
@@ -303,7 +307,7 @@ export function NightScene() {
         aria-hidden="true"
         dangerouslySetInnerHTML={{ __html: NIGHT }}
       />
-      <canvas ref={sky} className="fireflies" aria-hidden="true" />
+      <div aria-hidden="true"><canvas ref={sky} className="fireflies" /></div>
     </>
   );
 }

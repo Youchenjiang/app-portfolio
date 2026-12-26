@@ -1,6 +1,6 @@
 # AGENTS.md - Repository Guidelines for AI Assistants
 
-This document defines mandatory operational, commit, local CI verification, pull request, and branching guidelines for all AI coding assistants working in the `Youchen` repository.
+This document defines mandatory operational, commit, local CI verification, pull request, and branching guidelines for all AI coding assistants working in the `youchenjiang.github.io` repository.
 
 ---
 
@@ -35,6 +35,7 @@ All Git commits MUST strictly adhere to the Conventional Commits format with man
 ## 2. Automated Pre-Commit CI Enforcement (Git Pre-Commit Hook)
 
 - **Automated Git Interception**: The repository contains an active Git pre-commit hook (`scripts/pre-commit.sh` installed into `.git/hooks/pre-commit`).
+- **Installation**: `npm install` installs the hook. In a clone without it, the build is only checked by the UI Regression workflow, so state that in the PR.
 - **Enforcement Flow**: Executing `git commit` automatically triggers `npm run build`. If local compilation fails, Git will **automatically abort the commit**.
 - **No Cloud Failures**: Never push unverified code. The local hook ensures code compiles cleanly before any commit is accepted into Git history.
 
@@ -74,6 +75,6 @@ All Git commits MUST strictly adhere to the Conventional Commits format with man
 - **Mandatory UI Verification**: Any change to layout CSS, responsive breakpoints, or user-facing JSX structure MUST run `npm run test:ui` before commit.
 - **No Broad Blind Rewrites**: Do not replace or reformat large sections of `src/styles/index.css` without first identifying the affected components and preserving unrelated selectors.
 - **Required Viewports**: UI changes MUST remain valid in the desktop, 1140px compact desktop, and 390px mobile Chromium projects defined in `playwright.config.js`.
-- **Protected Journeys**: Project tiles and pictures, section links, opening an article by keyboard and by its own address, article reading layout, horizontal overflow, and UTF-8 user-facing text MUST remain covered by the UI regression suite.
+- **Protected Journeys**: Project tiles and pictures, section links, opening an article by keyboard and by its own address, the forwarding page for the old address, reduced motion, article reading layout, horizontal overflow, and UTF-8 user-facing text MUST remain covered by the UI regression suite.
 - **Failure Evidence**: When a UI regression check fails, inspect the saved Playwright screenshot and trace before modifying styles further.
 - **Specificity Discipline**: Avoid inline style overrides and new `!important` declarations unless the commit body documents why normal component-level specificity cannot solve the issue.
