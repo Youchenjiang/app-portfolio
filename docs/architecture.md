@@ -15,7 +15,8 @@ The application is built as an ultra-fast, static Single Page Application (SPA) 
 ```
 App.jsx (Header, footer, and hash routing between the two views)
 ├── Home.jsx (Night scene, security projects, software, articles, other projects)
-│   └── NightScene.jsx (Generated SVG: the lab at night, and the same pines at daybreak)
+│   ├── NightScene.jsx (Generated SVG: the lab at night, and the same pines at daybreak. Camera move and fireflies)
+│   └── motion.jsx (Letter-by-letter headings, reveal on scroll, tilting screenshots)
 └── ArticleReader.jsx (Markdown article at #/posts/<id>)
 ```
 
@@ -31,3 +32,4 @@ App.jsx (Header, footer, and hash routing between the two views)
 ## 4. UI Performance & CSS Design System
 
 - **Design System (`src/styles/index.css`)**: One night palette. `Noto Serif TC` for headings, `Noto Sans TC` for text, `JetBrains Mono` for code in articles. `--lamp` marks hover and focus. `--ground` must match `GROUND` in `NightScene.jsx`, because the drawn hills run into the page.
+- **Motion**: Scrolling the home page moves the camera into the lit window until the dark monitor becomes the page, so the monitor uses the `--ground` colour. The scene is only drawn while it is on screen. All motion is off for visitors who ask for reduced motion.
