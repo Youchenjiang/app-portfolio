@@ -31,6 +31,10 @@ jobs:
         run: npm ci --ignore-scripts
         shell: bash
 
+      - name: Install headless Chromium
+        run: npx --no-install playwright install --only-shell chromium
+        shell: bash
+
       - name: Build production bundle
         run: npm run build
         shell: bash
