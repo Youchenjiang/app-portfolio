@@ -97,7 +97,22 @@ test('does not repaint the scene once scrolling has stopped', async ({ page }) =
     return { writes: count, endless: loops.length };
   });
   expect(writes).toBe(0);
-  if (page.viewportSize().width <= 700) expect(endless).toBe(0);
+  if (page.viewportSize().width <= 700) {
+    expect(endless).toBe(0);
+    await expect(page.locator('.fireflies')).toBeHidden();
+  }
+});
+
+test('lights a window under the pointer, but not on a phone', async ({ page }) => {
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.2));
+  await page.waitForTimeout(1500);
+  // The window below the lit one is on screen in every viewport.
+  const dark = page.locator('.scene-window').nth(12);
+  const box = await dark.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(400);
+  const opacity = await dark.locator('.scene-light').evaluate((light) => Number(getComputedStyle(light).opacity));
+  expect(opacity).toBe(page.viewportSize().width <= 700 ? 0 : 1);
 });
 
 test('section links work from an article', async ({ page }) => {

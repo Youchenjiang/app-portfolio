@@ -340,18 +340,18 @@ h2 {
     .scene-star { animation: twinkle 4s calc(var(--i) * -1s) infinite ease-in-out; }
     .scene-mist { animation: drift 26s infinite alternate ease-in-out; }
     .scene-meteor { animation: meteor 11s 4s infinite linear; }
+
+    /* The pointer switches windows on. On a phone the last touch counts as hover, so lights would flash when scrolling stops. */
+    .scene-light { transition: opacity 2.4s 0.25s; }
+
+    .scene-window:hover .scene-light {
+      opacity: 1;
+      transition: opacity 0.08s;
+    }
   }
 
-  /* Opening: the other lights go out one by one. Afterwards the pointer can switch them on. */
-  .scene-light {
-    animation: lights-out calc(0.7s + var(--off) * 0.13s) backwards;
-    transition: opacity 2.4s 0.25s;
-  }
-
-  .scene-window:hover .scene-light {
-    opacity: 1;
-    transition: opacity 0.08s;
-  }
+  /* Opening: the other lights go out one by one. It ends early once the visitor scrolls. */
+  .night-scene:not(.opened) .scene-light { animation: lights-out calc(0.7s + var(--off) * 0.13s) backwards; }
 
   h1 .letter { animation: letter 0.7s calc(0.5s + var(--i) * 0.13s) backwards cubic-bezier(0.2, 0.7, 0.2, 1); }
   h2.reveal:not(.seen) .letter { opacity: 0; }
