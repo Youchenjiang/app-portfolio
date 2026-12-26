@@ -64,6 +64,12 @@ test('opens an article directly from its own address', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('用 LangChain 做一個 LINE AI 助手');
 });
 
+test('forwards the old site address and keeps the article', async ({ page }) => {
+  await page.goto('./app-portfolio/#/posts/line-ai-assistant-langchain');
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/#\/posts\/line-ai-assistant-langchain$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('用 LangChain 做一個 LINE AI 助手');
+});
+
 test('section links work from an article', async ({ page }) => {
   await page.getByRole('link', { name: articleTitle }).click();
   await page.getByRole('link', { name: '資安', exact: true }).click();

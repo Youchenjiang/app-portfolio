@@ -1,6 +1,6 @@
 # YOUCHEN.DEV — Personal Portfolio & Tech Blog
 
-[![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/app-portfolio/actions)
+[![Build Status](https://img.shields.io/badge/build-passing-00FF66?style=for-the-badge&logo=github-actions&logoColor=090d16)](https://github.com/Youchenjiang/youchenjiang.github.io/actions)
 [![React](https://img.shields.io/badge/React-18-00F0FF?style=for-the-badge&logo=react&logoColor=090d16)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-A855F7?style=for-the-badge&logo=vite&logoColor=fff)](https://vitejs.dev)
 [![License](https://img.shields.io/badge/license-MIT-00FF66?style=for-the-badge)](LICENSE)
@@ -38,13 +38,13 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/Youchenjiang/app-portfolio.git
-cd app-portfolio
+git clone https://github.com/Youchenjiang/youchenjiang.github.io.git
+cd youchenjiang.github.io
 
 # Install dependencies (automatically installs Git pre-commit hook)
 npm install
 
-# Start local dev server (http://localhost:5173/app-portfolio/)
+# Start local dev server (http://localhost:5173/)
 npm run dev
 ```
 
@@ -77,6 +77,8 @@ Youchen/
 ├── docs/                        # Project Documentation Storage
 │   ├── architecture.md          # UI & System Architecture specification
 │   └── deployment.md            # GitHub Pages deployment & Pre-commit Hook guidelines
+├── public/
+│   └── app-portfolio/           # Forwards the old site address to the root
 ├── scripts/
 │   ├── pre-commit.sh            # Local pre-commit CI bash hook script
 │   └── install-hooks.js         # Auto-installer script for Git hooks
@@ -84,7 +86,7 @@ Youchen/
 │   ├── components/              # Modular UI components (Home, NightScene, ArticleReader)
 │   ├── data/                    # Articles & Projects data sources (posts.js, projects.js)
 │   └── styles/                  # High-performance design system (index.css)
-├── vite.config.js               # Vite config with base path '/app-portfolio/'
+├── vite.config.js               # Vite config with base path '/'
 └── README.md
 ```
 

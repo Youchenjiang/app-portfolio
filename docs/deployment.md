@@ -1,21 +1,23 @@
 # Deployment & Branching Specification — GitHub Pages CI/CD
 
-This document details the build, base path, automated GitHub Actions deployment workflow, local pre-commit CI hooks, and branch protection rules for `https://youchenjiang.github.io/app-portfolio/`.
+This document details the build, base path, automated GitHub Actions deployment workflow, local pre-commit CI hooks, and branch protection rules for `https://youchenjiang.github.io/`.
 
 ---
 
 ## 1. Base Path Configuration
 
-In `vite.config.js`, the base path must remain set to `/app-portfolio/`:
+In `vite.config.js`, the base path must remain set to `/`:
 
 ```javascript
 export default defineConfig({
   plugins: [react()],
-  base: '/app-portfolio/',
+  base: '/',
 })
 ```
 
-This guarantees that all compiled static assets (`/app-portfolio/assets/index-xxx.js`, CSS, images) resolve properly under the GitHub Pages subpath URL.
+GitHub Pages serves a repository from the root of the domain only when it is named `youchenjiang.github.io`, so the repository name must not change.
+
+The site used to live at `/app-portfolio/`. `public/app-portfolio/index.html` forwards that address to the root and keeps the `#/posts/<id>` part, so old links still open the right article. Do not publish another repository named `app-portfolio` with GitHub Pages, because it would take over that address.
 
 ---
 

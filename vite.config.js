@@ -5,8 +5,8 @@ import reactPlugin from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [reactPlugin()],
-  // Base path must match the GitHub Pages repository subpath
-  base: '/app-portfolio/',
+  // This repository is the GitHub Pages user site, so it is served from the root
+  base: '/',
   build: {
     outDir: 'dist',
     sourcemap: false
