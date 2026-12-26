@@ -43,7 +43,7 @@ Location: `.github/workflows/ui-regression.yml`
 - **Trigger**: Every pull request to `main`.
 - **Steps**: Installs locked dependencies, builds the site, then runs the Playwright tests in three viewports.
 - **Browser**: CI uses the Chrome that GitHub runners already have (`channel: 'chrome'` in `playwright.config.js`), so there is no browser download. Local runs use Playwright's own Chromium.
-- **Parallel tests**: Four at a time in CI, one per runner core.
+- **Parallel tests**: Two at a time in CI. Four was slower, because the drawn scene keeps the runner busy.
 
 ---
 
