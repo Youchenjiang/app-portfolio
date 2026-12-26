@@ -243,6 +243,7 @@ export function NightScene() {
       if (still) return;
       // Close to the building the other layers are out of view, so they are not drawn.
       const near = zoom > 0.38;
+      if (zoom > 0.02) svg.classList.add('opened');
       layers.forEach((layer) => {
         layer.style.display = near ? 'none' : '';
         if (near) return;
@@ -272,7 +273,8 @@ export function NightScene() {
       if (view !== drawn) drawScene(width, height);
       drawn = view;
       if (still) return;
-      drawFireflies(now / 1000, step, width, height, pointer, clamp(1 - zoom * 3));
+      // On a phone the fireflies are gone after a short scroll, so nothing at all moves once the camera has stopped.
+      drawFireflies(now / 1000, step, width, height, pointer, clamp(1 - zoom * (width <= 700 ? 12 : 3)));
       frame = requestAnimationFrame(draw);
     };
 
