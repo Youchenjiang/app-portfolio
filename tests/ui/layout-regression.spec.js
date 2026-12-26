@@ -70,6 +70,19 @@ test('forwards the old site address and keeps the article', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('用 LangChain 做一個 LINE AI 助手');
 });
 
+test('keeps the page still for visitors who ask for reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const scene = page.locator('.night-scene');
+  const before = await scene.getAttribute('viewBox');
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  await expect(page.locator('.tile').first()).toBeVisible();
+  expect(await scene.getAttribute('viewBox')).toBe(before);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  const track = await page.locator('.hero-track').boundingBox();
+  expect(track.height).toBeLessThanOrEqual(page.viewportSize().height * 1.2);
+});
+
 test('section links work from an article', async ({ page }) => {
   await page.getByRole('link', { name: articleTitle }).click();
   await page.getByRole('link', { name: '資安', exact: true }).click();
