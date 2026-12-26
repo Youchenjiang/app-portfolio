@@ -9,7 +9,6 @@
     "preview": "vite preview",
     "test": "playwright test",
     "test:ui": "playwright test",
-    "lint": "node -e \"console.log('linting passed')\"",
     "format": "prettier --write \"src/**/*.{js,jsx,css,html}\"",
     "prepare": "node scripts/install-hooks.js"
   },
