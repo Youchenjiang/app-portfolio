@@ -33,7 +33,7 @@ export default function App() {
     <>
       <header className="site-header">
         <div className="page">
-          <a href="#" className="site-name">youchen.sec</a>
+          <a href="#top" className="site-name">youchen.sec</a>
           <nav aria-label="主選單">
             <a href="#security">資安</a>
             <a href="#work">軟體</a>
