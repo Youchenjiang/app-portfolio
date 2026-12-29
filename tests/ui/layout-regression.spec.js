@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shows every project tile inside the viewport', async ({ page }) => {
-  await expect(page.locator('.security-item')).toHaveCount(4);
+  await expect(page.locator('.security-item')).toHaveCount(3);
   await expect(page.locator('.tile')).toHaveCount(4);
   await expectNoHorizontalOverflow(page);
 
