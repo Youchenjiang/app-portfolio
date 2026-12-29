@@ -6,11 +6,6 @@ import storyisle from '../assets/storyisle.jpg';
 /** Security projects. Public repositories only: competition records and unpublished research stay private. */
 export const SECURITY = Object.freeze([
   {
-    title: 'HITCON 2026 Wargame',
-    summary: '用程式在 PHP 套件裡找漏洞，通過 4 題，附解題紀錄。',
-    url: 'https://github.com/Youchenjiang/wargame-bot',
-  },
-  {
     title: '資安競賽工具箱',
     summary: '比賽當天用的：讀磁碟映像、看系統紀錄、開分析用的虛擬機。',
     url: 'https://github.com/Youchenjiang/sec-range-kit',
